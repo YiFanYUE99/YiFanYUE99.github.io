@@ -1,20 +1,57 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | YiFan Yue</title><meta name="description" content="YiFan Yue — Analytical Chemistry Ph.D. candidate at Michigan State University."><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html">YiFan Yue<span>.</span></a><div class="nav-links"><a href="index.html">About</a><a href="techniques.html">Techniques</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="conferences.html">Conferences</a><a href="contact.html" aria-current="page">Contact</a></div></nav></header><main id="main" class="inner-page"><section class="wrap section" id="contact"><p class="eyebrow">06 / Contact</p><div class="split"><div><h2>Contact me</h2><p>Feel free to reach out for research collaborations, internship opportunities, or professional inquiries.</p><a href="mailto:yueyifan@msu.edu">yueyifan@msu.edu ↗</a><p class="muted">East Lansing, Michigan, USA</p></div><form action="mailto:yueyifan@msu.edu" enctype="text/plain" id="contact-form" method="post"><div class="form-grid"><label>Name<input autocomplete="name" name="name" required=""/></label><label>Email<input autocomplete="email" name="email" required="" type="email"/></label></div><label>Subject<input name="subject" required=""/></label><label>Message<textarea name="message" required="" rows="6"></textarea></label><div aria-hidden="true" class="trap"><label>Leave blank<input autocomplete="off" name="_gotcha" tabindex="-1"/></label></div><button class="button" id="send-button" type="submit">Open email draft ↗</button><p class="muted small" id="form-note">Opens your email application with the message filled in.</p></form></div></section></main><footer class="wrap footer"><span>© <span id="year">2026</span> YiFan Yue</span><a href="#main">Back to top ↑</a></footer><script>
-// Replace the empty string with your verified Formspree endpoint, e.g. https://formspree.io/f/YOUR_ID.
-const formEndpoint = '';
-const form = document.getElementById('contact-form');
-if (formEndpoint) {
-  form.action = formEndpoint;
-  form.removeAttribute('enctype');
-  document.getElementById('send-button').textContent = 'Send message ↗';
-  document.getElementById('form-note').textContent = 'Your message will be submitted through the contact form service.';
-} else {
-  form.addEventListener('submit', function(event) {
-    event.preventDefault();
-    const data = new FormData(form);
-    if (data.get('_gotcha')) return;
-    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
-    window.location.href = 'mailto:yueyifan@msu.edu?subject=' + encodeURIComponent(data.get('subject')) + '&body=' + encodeURIComponent(body);
-  });
-}
-document.getElementById('year').textContent = new Date().getFullYear();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | YiFan Yue</title>
+  <meta name="description" content="YiFan Yue — Analytical Chemistry Ph.D. candidate at Michigan State University.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body><a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html">YiFan Yue<span>.</span></a>
+      <div class="nav-links"><a href="index.html">About</a><a href="techniques.html">Techniques</a><a
+          href="research.html">Research</a><a href="publications.html">Publications</a><a href="contact.html"
+          aria-current="page">Contact</a></div>
+    </nav>
+  </header>
+  <main id="main" class="inner-page">
+
+    <section class="wrap section" id="contact">
+
+      <h2>Contact me</h2>
+
+      <p>
+        Feel free to reach out for research collaborations,
+        internship opportunities, or professional inquiries.
+      </p>
+
+      <div class="contact-info">
+
+        <a href="mailto:yueyifan@msu.edu">
+          <i class="fa-regular fa-envelope"></i>
+          yueyifan@msu.edu
+        </a>
+
+        <p>
+          <i class="fa-solid fa-location-dot"></i>
+          East Lansing, Michigan, USA
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+  <footer class="wrap footer"><span>© <span id="year">2026</span> YiFan Yue</span><a href="#main">Back to top ↑</a>
+  </footer>
+<script>
+    document.getElementById('year').textContent =
+        new Date().getFullYear();
+</script>
+</body>
+
+</html>
